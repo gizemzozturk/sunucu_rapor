@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESHOT Filo Yönetim DSS - Özet Rapor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#020617', // Main background
+                            800: '#0f172a', // Sidebar/Card background
+                            700: '#1e293b', // Borders/Hover
+                        },
+                        primary: '#0ea5e9', // Sky blue
+                        accent: '#22d3ee', // Cyan
+                        success: '#10b981', // Emerald
+                        warning: '#f59e0b', // Amber
+                        danger: '#ef4444', // Red
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="text-slate-200 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0B1121] border-r border-slate-800 flex flex-col shrink-0 transition-all duration-300 z-50">
+        <div class="h-16 flex items-center px-6 border-b border-slate-800/50">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-500/20 to-slate-400/20 flex items-center justify-center shadow-lg shadow-slate-900/20">
+                    <i data-lucide="bus" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-white leading-tight">ESHOT DSS</h1>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">Filo Yönetimi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+            <a href="index.html"
+                class="flex items-center gap-3 px-3 py-2.5 bg-slate-500/10 text-slate-300 border border-slate-600/20 rounded-l-lg group transition-all">
+                <i data-lucide="bar-chart-2" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-sm">Özet Rapor</span>
+            </a>
+
+            <a href="fleet.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="bus" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Filo Durumu</span>
+            </a>
+
+            <a href="routes.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="map" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Hat Performansı</span>
+            </a>
+
+            <a href="trips.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="clock" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Sefer Planlama</span>
+            </a>
+
+            <a href="transfers.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="arrow-left-right" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Aktarma Merkezleri</span>
+            </a>
+
+            <a href="costs.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="dollar-sign" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Maliyet Analizi</span>
+            </a>
+
+            <a href="electric.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="zap" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Elektrikli Araçlar</span>
+            </a>
+
+            <a href="maintenance.html"
+                class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg group transition-all">
+                <i data-lucide="wrench" class="w-5 h-5 group-hover:text-slate-300 transition-colors"></i>
+                <span class="font-medium text-sm">Bakım Kararları</span>
+            </a>
+        </div>
+
+        <div class="p-4 border-t border-slate-800/50 bg-[#0B1121]">
+            <div
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer group">
+                <div
+                    class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center border-2 border-slate-600 group-hover:border-slate-500 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5 text-slate-300 group-hover:text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-white truncate">Admin</p>
+                    <p class="text-xs text-slate-500 truncate">admin@eshot.gov.tr</p>
+                </div>
+            </div>
+            <a href="/"
+                class="mt-2 flex items-center justify-center gap-2 text-xs text-slate-300 hover:text-red-300 font-medium py-2 rounded hover:bg-red-500/10 transition-colors">
+                <i data-lucide="log-out" class="w-3 h-3"></i>
+                Çıkış Yap
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-[#020617] h-full relative">
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 pointer-events-none">
+        </div>
+
+        <div class="p-6 lg:p-8 max-w-[1920px] mx-auto relative z-10">
+            <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-tight">ESHOT Filo Yönetim DSS - Özet Rapor</h2>
+                    <p class="text-sm text-slate-400 mt-1 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                        Yönetici Dashboard • <span id="currentDate">28 Aralık 2025 Pazar</span>
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        class="flex items-center gap-2 px-3 py-1.5 bg-slate-500/10 text-slate-300 border border-slate-600/20 rounded-full text-xs font-semibold hover:bg-slate-500/20 transition-colors">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-slate-500"></span>
+                        </span>
+                        Canlı Veri
+                    </button>
+                    <!-- Settings Button (Icon only) -->
+                    <button
+                        class="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
+                <!-- Total Vehicles -->
+                <div
+                    class="bg-[#0F172A] border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-blue-500/30 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Toplam Araç</p>
+                            <h3 class="text-2xl font-bold text-white mt-1" id="totalVehicles">240</h3>
+                        </div>
+                        <div class="p-2 bg-blue-500/10 rounded-lg group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="bus" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Vehicles -->
+                <div
+                    class="bg-[#0F172A] border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-500/30 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Aktif Araç</p>
+                            <h3 class="text-2xl font-bold text-slate-300 mt-1" id="activeVehicles">192</h3>
+                            <p
+                                class="text-[10px] text-slate-500 mt-1 font-medium bg-slate-500/10 inline-block px-1.5 py-0.5 rounded">
+                                %80 kullanım</p>
+                        </div>
+                        <div class="p-2 bg-slate-500/10 rounded-lg group-hover:bg-slate-500/20 transition-colors">
+                            <i data-lucide="activity" class="w-5 h-5 text-slate-300"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Passengers -->
+                <div
+                    class="bg-[#0F172A] border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-purple-500/30 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Günlük Yolcu</p>
+                            <h3 class="text-2xl font-bold text-purple-400 mt-1" id="dailyPassengers">285K</h3>
+                        </div>
+                        <div class="p-2 bg-purple-500/10 rounded-lg group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="users" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Cost -->
+                <div
+                    class="bg-[#0F172A] border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-amber-500/30 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Aylık Maliyet</p>
+                            <h3 class="text-2xl font-bold text-amber-400 mt-1" id="monthlyCost">₺38M</h3>
+                        </div>
+                        <div class="p-2 bg-amber-500/10 rounded-lg group-hover:bg-amber-500/20 transition-colors">
+                            <i data-lucide="dollar-sign" class="w-5 h-5 text-amber-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electric Vehicles -->
+                <div
+                    class="bg-[#0F172A] border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-500/30 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide">Elektrikli</p>
+                            <h3 class="text-2xl font-bold text-slate-400 mt-1" id="electricVehicles">36</h3>
+                            <p
+                                class="text-[10px] text-slate-500 mt-1 font-medium bg-slate-500/10 inline-block px-1.5 py-0.5 rounded">
+                                %15 oran</p>
+                        </div>
+                        <div class="p-2 bg-slate-500/10 rounded-lg group-hover:bg-slate-500/20 transition-colors">
+                            <i data-lucide="zap" class="w-5 h-5 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Critical Alerts -->
+                <div
+                    class="bg-[#3e1313]/40 border border-red-900/50 rounded-xl p-4 flex flex-col justify-between hover:bg-[#3e1313]/60 transition-colors group h-[110px]">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-red-300 uppercase tracking-wide">Kritik Uyarı</p>
+                            <h3 class="text-2xl font-bold text-red-500 mt-1" id="criticalAlerts">3</h3>
+                        </div>
+                        <div
+                            class="p-2 bg-red-500/10 rounded-lg group-hover:bg-red-500/20 transition-colors animate-pulse">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <!-- Fleet Status Doughnut -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="pie-chart" class="w-4 h-4 text-cyan-400"></i>
+                        Filo Durumu Dağılımı
+                    </h3>
+                    <div class="flex-1 min-h-[220px] relative">
+                        <canvas id="fleetStatusChart"></canvas>
+                        <!-- Center Text Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-white block">240</span>
+                                <span class="text-xs text-slate-500 uppercase tracking-wider">Toplam</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost Distribution Doughnut -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="dollar-sign" class="w-4 h-4 text-amber-400"></i>
+                        Maliyet Dağılımı (₺M)
+                    </h3>
+                    <div class="flex-1 min-h-[220px] relative">
+                        <canvas id="costDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Vehicle Age Bar Chart -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-purple-400"></i>
+                        Araç Yaş Dağılımı
+                    </h3>
+                    <div class="flex-1 min-h-[220px]">
+                        <canvas id="ageDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Monthly Performance Trend -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="trending-up" class="w-4 h-4 text-slate-300"></i>
+                        Aylık Performans Trendi
+                    </h3>
+                    <div class="h-[250px]">
+                        <canvas id="performanceTrendChart"></canvas>
+                    </div>
+                </div>
+
+               
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
+                        Saatlik Yolcu Talebi (Pik Saatler)
+                    </h3>
+                    <div class="h-[250px]">
+                        <canvas id="hourlyDemandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-6">
+                <!-- Top Routes -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="git-merge" class="w-4 h-4 text-slate-300"></i>
+                        En Yoğun 7 Hat (Yolcu/Gün)
+                    </h3>
+                    <div id="topRoutesList" class="space-y-3">
+                        <!-- JS Populates -->
+                    </div>
+                </div>
+
+                <!-- Low Performance Routes -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400"></i>
+                        En Sakin Hatlar (DSS Önerisi)
+                    </h3>
+                    <div id="lowRoutesList" class="space-y-3">
+                        <!-- JS Populates -->
+                    </div>
+                </div>
+
+                <!-- Regional Performance -->
+                <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
+                        Bölge Performans Puanları
+                    </h3>
+                    <div id="regionPerformanceList" class="space-y-3">
+                        <!-- JS Populates -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="/assets/js/data.js"></script>
+    <script src="/assets/js/app.js"></script>
+    <script>
+        // Set current date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('tr-TR', dateOptions);
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

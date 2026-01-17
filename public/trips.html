@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESHOT Filo Yönetim DSS - Sefer Planlama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-950 text-slate-50">
+
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col fixed h-full z-10 transition-transform">
+        <div class="p-6 border-b border-slate-800">
+            <div class="flex items-center gap-3 text-slate-300 font-bold text-xl">
+                <i data-lucide="bus" class="w-8 h-8"></i>
+                ESHOT DSS
+            </div>
+            <p class="text-xs text-slate-500 mt-2">v.1.0 Taktik Yönetim</p>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+            <a href="index.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                Özet Rapor
+            </a>
+            <a href="fleet.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="bus" class="w-5 h-5"></i>
+                Filo Durumu
+            </a>
+            <a href="electric.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+                Elektrikli Dönüşüm
+            </a>
+            <a href="routes.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="route" class="w-5 h-5"></i>
+                Hat Performansı
+            </a>
+            <a href="trips.html" class="flex items-center gap-3 px-3 py-2 text-slate-300 bg-slate-500/20 rounded-lg">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                Sefer Planlama
+            </a>
+            <a href="transfers.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                Aktarma Analizi
+            </a>
+            <a href="costs.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                Maliyet Analizi
+            </a>
+            <a href="maintenance.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+                Bakım Kararları
+            </a>
+
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
+                    <span class="font-bold text-white">YÖ</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-white">Yönetici</p>
+                    <p class="text-xs text-slate-500">yonetim@eshot.gov.tr</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 ml-64 p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl lg:text-3xl font-bold text-white mb-2">
+                    Sefer Planlama Kararları
+                </h1>
+                <p class="text-slate-400">
+                    Hat bazlı sefer sayısı artırma/azaltma önerileri
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span
+                    class="bg-slate-500/10 text-slate-300 border border-slate-500/20 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                    <i data-lucide="trending-up" class="w-3 h-3"></i>
+                    <span id="increaseSummary">0</span> hat artırılmalı
+                </span>
+                <span
+                    class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                    <i data-lucide="trending-down" class="w-3 h-3"></i>
+                    <span id="decreaseSummary">0</span> hat azaltılabilir
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div
+                class="bg-gradient-to-br from-slate-600/20 to-slate-500/20 border border-slate-500/30 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-slate-400">Sefer Artırılmalı</p>
+                        <p class="text-3xl font-bold text-slate-300" id="cardIncrease">0</p>
+                        <p class="text-xs text-slate-500 mt-1">Yüksek doluluk oranı</p>
+                    </div>
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-500 to-slate-400 flex items-center justify-center">
+                        <i data-lucide="arrow-up" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-amber-600/20 to-orange-600/20 border border-amber-500/30 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-slate-400">Sefer Azaltılabilir</p>
+                        <p class="text-3xl font-bold text-amber-400" id="cardDecrease">0</p>
+                        <p class="text-xs text-slate-500 mt-1">Düşük doluluk oranı</p>
+                    </div>
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-400 flex items-center justify-center">
+                        <i data-lucide="arrow-down" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-600/20 to-slate-500/20 border border-slate-500/30 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-slate-400">Optimal Seviyede</p>
+                        <p class="text-3xl font-bold text-slate-300" id="cardOptimal">0</p>
+                        <p class="text-xs text-slate-500 mt-1">Değişiklik gereksiz</p>
+                    </div>
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-500 to-slate-400 flex items-center justify-center">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-gradient-to-br from-purple-600/20 to-violet-600/20 border border-purple-500/30 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-slate-400">Potansiyel Tasarruf</p>
+                        <p class="text-3xl font-bold text-purple-400" id="cardSavings">₺0</p>
+                        <p class="text-xs text-slate-500 mt-1">Aylık azaltma ile</p>
+                    </div>
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-400 flex items-center justify-center">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+            <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="clock" class="w-5 h-5 text-slate-300"></i>
+                        Saatlik Yolcu Talebi
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <select id="routeSelect"
+                            class="bg-slate-800 border border-slate-700 text-white text-xs rounded px-2 py-1">
+                        </select>
+                        <button id="btnWeekday"
+                            class="px-2 py-1 bg-slate-500 text-white text-xs rounded hover:bg-slate-600">Hafta
+                            İçi</button>
+                        <button id="btnWeekend"
+                            class="px-2 py-1 border border-slate-700 text-slate-400 text-xs rounded hover:text-white">Hafta
+                            Sonu</button>
+                    </div>
+                </div>
+                <div style="height: 250px;">
+                    <canvas id="hourlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5 text-amber-400"></i>
+                        Hafta İçi vs Hafta Sonu
+                    </h3>
+                    <p class="text-xs text-slate-500">Talep karşılaştırmaları</p>
+                </div>
+                <div style="height: 250px;">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="sun" class="w-5 h-5 text-purple-400"></i>
+                        Yıllık Mevsimsel Trend Analizi
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">12 aylık yolcu dağılımı ve mevsimsel etkiler</p>
+                </div>
+                <div class="flex gap-3">
+                    <span
+                        class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-medium">
+                        %<span id="seasonalVariation">0</span> Mevsimsel Fark
+                    </span>
+                </div>
+            </div>
+
+            <div style="height: 300px;" class="mb-6">
+                <canvas id="yearlyChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <p class="text-xs text-slate-500">Yıllık Toplam Yolcu</p>
+                    <p class="text-xl font-bold text-white" id="statTotalPassengers">-</p>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <p class="text-xs text-slate-500">Yıllık Toplam Sefer</p>
+                    <p class="text-xl font-bold text-white" id="statTotalTrips">-</p>
+                </div>
+                <div class="p-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                    <p class="text-xs text-amber-400 flex items-center gap-2">
+                        <i data-lucide="sun" class="w-3 h-3"></i> Zirve Ay (<span id="statPeakMonth">-</span>)
+                    </p>
+                    <p class="text-xl font-bold text-amber-400" id="statPeakValue">-</p>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-500/10 border border-slate-500/30">
+                    <p class="text-xs text-slate-300 flex items-center gap-2">
+                        <i data-lucide="snowflake" class="w-3 h-3"></i> Düşük Ay (<span id="statLowMonth">-</span>)
+                    </p>
+                    <p class="text-xl font-bold text-slate-300" id="statLowValue">-</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl">
+            <div class="p-6 border-b border-slate-800">
+                <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="bus" class="w-5 h-5 text-slate-300"></i>
+                    Sefer Planlama Önerileri
+                </h3>
+            </div>
+            <div class="p-0 overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 text-sm">
+                            <th class="p-4 font-medium">Hat</th>
+                            <th class="p-4 font-medium">Güzergah</th>
+                            <th class="p-4 font-medium text-center">Mevcut Sefer</th>
+                            <th class="p-4 font-medium text-center">Doluluk</th>
+                            <th class="p-4 font-medium text-center">Öneri</th>
+                            <th class="p-4 font-medium text-center">Yeni Sefer</th>
+                            <th class="p-4 font-medium text-center">Değişim</th>
+                            <th class="p-4 font-medium text-right">Maliyet Etkisi</th>
+                            <th class="p-4 font-medium">Öncelik</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tripsTableBody" class="text-slate-300 text-sm">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/assets/js/data.js"></script>
+    <script src="/assets/js/trips.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
